@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ListPage from "./components/ListPage";
+import DetailPage from "./components/DetailPage";
+import CreatePage from "./components/CreatePage";
+import UpdatePage from "./components/UpdatePage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
+    <BrowserRouter>
+      <div className="container my-4">
+        {/* 메인 헤더 */}
+        <header className="mb-4 text-center">
+          <h2 className="fw-bold">13week_Student List </h2>
+        <p className="text-muted mb-0">
+          <small>OSS Class Number.2 Thank you!</small>
         </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+
+        </header>
+
+        {/* 페이지 라우팅 */}
+        <Routes>
+          <Route path="/" element={<ListPage />} />
+          <Route path="/list" element={<ListPage />} />
+          <Route path="/detail" element={<DetailPage />} />
+          <Route path="/create" element={<CreatePage />} />
+          <Route path="/update" element={<UpdatePage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
